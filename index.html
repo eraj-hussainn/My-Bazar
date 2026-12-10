@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bazar</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-xl navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#"
+          >My <span class="text-success">Bazar</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-xl-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#products">Products</a>
+            </li>
+          </ul>
+
+          <!-- Dropdowns: product type -> category (brands show in the sidebar) -->
+          <div
+            class="d-flex flex-column flex-xl-row gap-2 me-xl-3 mb-2 mb-xl-0"
+          >
+            <select
+              id="productMenu"
+              class="form-select"
+              aria-label="Choose product type"
+            ></select>
+            <select
+              id="categoryMenu"
+              class="form-select"
+              aria-label="Choose category"
+            >
+              <option value="">All Categories</option>
+            </select>
+          </div>
+
+          <form
+            class="d-flex me-xl-3 mb-2 mb-xl-0"
+            role="search"
+            id="searchForm"
+          >
+            <input
+              class="form-control me-2"
+              type="search"
+              id="searchInput"
+              placeholder="Search products"
+              aria-label="Search"
+            />
+            <!-- <button class="btn btn-outline-success" type="submit">
+              Search
+            </button> -->
+          </form>
+
+          <!-- <button
+            class="btn btn-success"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartPanel"
+          >
+            Cart <span class="badge text-bg-light" id="cartCount">0</span>
+          </button> -->
+        </div>
+      </div>
+    </nav>
+
+    <!-- Carousel: every slide has the same width and height (set in style.css) -->
+    <div class="container mt-4">
+      <div
+        id="carouselExampleIndicators"
+        class="carousel slide rounded-4 overflow-hidden shadow"
+        data-bs-ride="carousel"
+        data-bs-interval="4000"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="2"
+            aria-label="Slide 3"
+          ></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="/images/carosel1.jpg"
+              class="d-block w-100"
+              alt="Banner 1"
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="https://www.thejacketmaker.pk/cdn/shop/files/PK_Banner_Web.png?v=1794587499"
+              class="d-block w-100"
+              alt="Banner 2"
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="/images/carosel2.jpg"
+              class="d-block w-100"
+              alt="Banner 3"
+            />
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="container py-5" id="products">
+      <div class="text-center mb-4">
+        <h1 class="fw-bold">Our Products</h1>
+        <p class="text-muted mb-0">
+          Beauty, home, accessories, gadgets and clothing in one place
+        </p>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span id="resultInfo" class="text-muted"></span>
+        <button
+          id="resetBtn"
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+        >
+          Reset filters
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col">
+          <div id="productContainer"></div>
+        </div>
+        <aside id="sidebar" class="col-lg-3 d-none"></aside>
+      </div>
+    </main>
+
+    <!-- Cart panel -->
+    <div
+      class="offcanvas offcanvas-end"
+      tabindex="-1"
+      id="cartPanel"
+      aria-labelledby="cartTitle"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="cartTitle">Your Cart</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cartItems" class="flex-grow-1"></div>
+        <div class="border-top pt-3 d-flex justify-content-between fw-bold">
+          <span>Total</span><span id="cartTotal">Rs. 0</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4">
+      <div class="container text-center small">
+        &copy; 2026 My Bazar. All rights reserved.
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

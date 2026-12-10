@@ -1,0 +1,79 @@
+body {
+  background: #f4f6f5;
+}
+#products {
+  scroll-margin-top: 70px;
+}
+
+/* ----- Carousel: same width and height for every picture ----- */
+:root {
+  --banner-h: 420px;
+}
+.carousel-item {
+  background: #dee2e6;
+}
+.carousel-item img {
+  width: 100%;
+  height: var(--banner-h);
+  object-fit: cover; /* fills the box without stretching the picture */
+  object-position: center;
+}
+@media (max-width: 991px) {
+  :root {
+    --banner-h: 320px;
+  }
+}
+@media (max-width: 575px) {
+  :root {
+    --banner-h: 200px;
+  }
+}
+
+/* ----- Product cards ----- */
+.product-card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+.product-img {
+  height: 210px;
+  object-fit: contain;
+  background: #fff;
+  padding: 14px;
+}
+.card-title-clamp,
+.card-text-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-title-clamp {
+  -webkit-line-clamp: 2;
+  min-height: 2.6em;
+}
+.card-text-clamp {
+  -webkit-line-clamp: 3;
+}
+.price-tag {
+  background: #e8f5ee;
+  color: #146c43;
+  border-radius: 50rem;
+  padding: 4px 14px;
+}
+
+/* ----- Section headings and sidebar ----- */
+.section-title {
+  border-left: 5px solid #198754;
+  padding-left: 14px;
+}
+.sidebar-box {
+  position: sticky;
+  top: 90px;
+  border-radius: 16px;
+}
